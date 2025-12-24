@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flipkart Login Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f1f3f6;
+}
+
+/* Top Bar */
+.header{
+  background:#2874f0;
+  color:#fff;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.header .close{
+  position:absolute;
+  left:15px;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.header .logo{
+  width: 120px;
+  height: auto;
+}
+
+/* Card */
+.card{
+  background:#fff;
+  border-top-left-radius:16px;
+  border-top-right-radius:16px;
+  padding:24px 20px 40px;
+  min-height:85vh;
+}
+
+/* Text */
+h2{
+  margin:0 0 10px;
+  font-size:22px;
+}
+
+.subtitle{
+  color:#777;
+  margin-bottom:25px;
+}
+
+/* Input */
+.input-box{
+  border:2px solid #2874f0;
+  border-radius:6px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+}
+
+.country{
+  margin-right:6px;
+  font-size:16px;
+}
+
+.input-box input{
+  border:none;
+  outline:none;
+  font-size:16px;
+  width:100%;
+}
+
+/* Email link */
+.email-link{
+  color:#2874f0;
+  font-weight:bold;
+  margin-top:15px;
+  display:block;
+  text-align:right;
+  text-decoration:none;
+}
+
+/* Terms */
+.terms{
+  font-size:13px;
+  color:#666;
+  margin-top:30px;
+  line-height:1.4;
+}
+
+.terms a{
+  color:#2874f0;
+  text-decoration:none;
+}
+
+/* Button */
+.footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:#fff;
+  padding:10px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#ccc;
+  border:none;
+  color:#fff;
+  font-size:18px;
+  border-radius:4px;
+}
+
+button.active{
+  background:#fb641b;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="close">✕</div>
+  <img src="flip" alt="Flipkart" class="logo">
+</div>
+
+<!-- Card -->
+<div class="card">
+  <h2>Log in for the best experience</h2>
+  <div class="subtitle">Enter your phone number to continue</div>
+
+  <div class="input-box">
+    <span class="country">+91</span>
+    <input type="tel" id="phone" placeholder="Phone Number" maxlength="10">
+  </div>
+
+  <a href="#" class="email-link">Use Email-ID</a>
+
+  <div class="terms">
+    By continuing, you confirm that you are above 18 years of age, and you agree to
+    the Flipkart’s <a href="#">Terms of Use</a> and
+    <a href="#">Privacy Policy</a>
+  </div>
+</div>
+
+<!-- Footer Button -->
+<div class="footer">
+  <button id="continueBtn">Continue</button>
+</div>
+
+<script>
+const phoneInput = document.getElementById("phone");
+const btn = document.getElementById("continueBtn");
+
+phoneInput.addEventListener("input", () => {
+  if(phoneInput.value.length === 10){
+    btn.classList.add("active");
+  } else {
+    btn.classList.remove("active");
+  }
+});
+</script>
+
+</body>
+</html>
